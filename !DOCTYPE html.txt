@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remote Consular Agent Application Form</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #dbe2ea;
+      --accent: #0f4c81;
+      --accent-2: #0b6aa2;
+      --danger: #b42318;
+      --success: #067647;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 980px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+    .hero, .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(16, 24, 40, 0.05);
+    }
+    .hero {
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      color: var(--accent);
+    }
+    .hero p { margin: 6px 0; }
+    .notice {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #eef6fb;
+      border: 1px solid #cfe0ef;
+    }
+    .card {
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      color: var(--accent);
+    }
+    .subtle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: -6px;
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .full { grid-column: 1 / -1; }
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .hint {
+      display: block;
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 13px;
+      margin-top: 2px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+      background: #fff;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .checkbox, .radio {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin: 10px 0;
+    }
+    .checkbox input, .radio input {
+      width: auto;
+      margin-top: 4px;
+    }
+    .upload-box {
+      border: 1.5px dashed #aac4da;
+      border-radius: 12px;
+      padding: 14px;
+      background: #fafcff;
+    }
+    .doc-list {
+      margin: 10px 0 0 20px;
+      padding: 0;
+    }
+    .doc-list li { margin-bottom: 8px; }
+    .tag {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .required { background: #fdebed; color: var(--danger); }
+    .conditional { background: #eef6fb; color: var(--accent-2); }
+    .optional { background: #ecfdf3; color: var(--success); }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    button {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .secondary {
+      background: #e8eef4;
+      color: var(--text);
+    }
+    .fineprint {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .hidden { display: none; }
+    .footer-space { height: 18px; }
+    @media (max-width: 760px) {
+      .grid, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+        <img id="companyLogo" src="logo.png" alt="Company Logo" style="height:64px; width:auto; object-fit:contain;" />
+        <div>
+          <h1 style="margin:0;">Remote Consular Agent Job Application</h1>
+          <p style="margin:6px 0 0;">Please complete all sections below and upload the required documents. This template is designed for UK-based recruitment workflows.</p>
+        </div>
+      </div>
+      <p class="fineprint" style="margin-top:8px;">Tip: replace <code>logo.png</code> with your uploaded logo file path or URL.</p>
+      <h1>Remote Consular Agent Job Application</h1>
+      <p>Please complete all sections below and upload the required documents. This template is designed for UK-based recruitment workflows.</p>
+      <div class="notice">
+        <strong>Important compliance note:</strong>
+        <p class="fineprint">
+          For UK hiring, the employer must complete a right to work check before employment starts. Criminal record checks must match the level legally permitted for the role, and some security or address documents may only be collected if the role requires DBS, vetting, or post-offer verification. Do not request more data than is necessary for recruitment.
+        </p>
+      </div>
+    </section>
+
+    <form id="applicationForm" class="card" action="https://formsubmit.co/samsungseries784@gmail.com" method="POST" enctype="multipart/form-data">
+      <h2>1) Personal Details</h2>
+      <p class="subtle">Enter your legal name exactly as it appears on your identity documents.</p>
+      <div class="grid">
+        <div>
+          <label for="firstName">First name <span class="tag required">Required</span></label>
+          <input id="firstName" name="firstName" type="text" required />
+        </div>
+        <div>
+          <label for="lastName">Last name <span class="tag required">Required</span></label>
+          <input id="lastName" name="lastName" type="text" required />
+        </div>
+        <div>
+          <label for="middleNames">Middle name(s)</label>
+          <input id="middleNames" name="middleNames" type="text" />
+        </div>
+        <div>
+          <label for="previousNames">Any previous names used
+            <span class="hint">Needed if identity, DBS, or background checks are carried out</span>
+          </label>
+          <input id="previousNames" name="previousNames" type="text" />
+        </div>
+        <div>
+          <label for="email">Email address <span class="tag required">Required</span></label>
+          <input id="email" name="email" type="email" required />
+        </div>
+        <div>
+          <label for="phone">Phone number <span class="tag required">Required</span></label>
+          <input id="phone" name="phone" type="tel" required />
+        </div>
+        <div>
+          <label for="dob">Date of birth <span class="tag conditional">Conditional</span>
+            <span class="hint">Collect only if needed for identity, DBS, vetting, or contract setup</span>
+          </label>
+          <input id="dob" name="dob" type="date" />
+        </div>
+        <div>
+          <label for="nationality">Nationality <span class="tag required">Required</span></label>
+          <input id="nationality" name="nationality" type="text" required />
+        </div>
+        <div class="full">
+          <label for="address">Current residential address <span class="tag required">Required</span></label>
+          <textarea id="address" name="address" required></textarea>
+        </div>
+        <div class="full">
+          <label for="addressHistory">5-year address history <span class="tag conditional">Conditional</span>
+            <span class="hint">Often required for DBS identity verification or security vetting</span>
+          </label>
+          <textarea id="addressHistory" name="addressHistory" placeholder="List all addresses covering the last 5 years, with dates."></textarea>
+        </div>
+      </div>
+      <input type="hidden" name="_subject" value="New Remote Consular Agent Application" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_replyto" value="email" />
+      <input type="hidden" name="_url" value="https://yourdomain.com/remote-consular-agent-application.html" />
+      <input type="hidden" name="_next" value="https://yourdomain.com/remote-consular-agent-application.html?success=1" />
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+    </form>
+
+    <section class="card">
+      <h2>2) Work Eligibility and Availability</h2>
+      <div class="grid">
+        <div>
+          <label for="location">Current country of residence <span class="tag required">Required</span></label>
+          <input id="location" name="location" type="text" form="applicationForm" required />
+        </div>
+        <div>
+          <label for="ukWorkStatus">Right to work in the UK <span class="tag required">Required</span></label>
+          <select id="ukWorkStatus" name="ukWorkStatus" form="applicationForm" required>
+            <option value="">Select</option>
+            <option>British citizen</option>
+            <option>Irish citizen</option>
+            <option>Holds UK immigration permission to work</option>
+            <option>Requires employer checking service / further verification</option>
+            <option>Does not currently hold the right to work in the UK</option>
+          </select>
+        </div>
+        <div>
+          <label for="noticePeriod">Notice period <span class="tag required">Required</span></label>
+          <input id="noticePeriod" name="noticePeriod" type="text" form="applicationForm" placeholder="e.g. Immediate / 1 month" required />
+        </div>
+        <div>
+          <label for="salary">Salary expectations</label>
+          <input id="salary" name="salary" type="text" form="applicationForm" placeholder="Optional" />
+        </div>
+        <div class="full">
+          <label>Are you able to work remotely with secure internet access and a private workspace? <span class="tag required">Required</span></label>
+          <div class="radio"><input type="radio" name="remoteSetup" value="Yes" form="applicationForm" required /><span>Yes</span></div>
+          <div class="radio"><input type="radio" name="remoteSetup" value="No" form="applicationForm" /><span>No</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3) Role-Specific Information</h2>
+      <div class="grid">
+        <div class="full">
+          <label for="motivation">Why are you applying for the Remote Consular Agent role? <span class="tag required">Required</span></label>
+          <textarea id="motivation" name="motivation" form="applicationForm" required></textarea>
+        </div>
+        <div class="full">
+          <label for="experience">Relevant experience in administration, consular support, customer service, compliance, document handling, or international services <span class="tag required">Required</span></label>
+          <textarea id="experience" name="experience" form="applicationForm" required></textarea>
+        </div>
+        <div class="full">
+          <label for="languages">Languages spoken and level of fluency</label>
+          <textarea id="languages" name="languages" form="applicationForm"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4) References and Checks</h2>
+      <div class="grid">
+        <div>
+          <label for="ref1Name">Reference 1 name <span class="tag required">Required</span></label>
+          <input id="ref1Name" name="ref1Name" type="text" form="applicationForm" required />
+        </div>
+        <div>
+          <label for="ref1Contact">Reference 1 email or phone <span class="tag required">Required</span></label>
+          <input id="ref1Contact" name="ref1Contact" type="text" form="applicationForm" required />
+        </div>
+        <div>
+          <label for="ref2Name">Reference 2 name</label>
+          <input id="ref2Name" name="ref2Name" type="text" form="applicationForm" />
+        </div>
+        <div>
+          <label for="ref2Contact">Reference 2 email or phone</label>
+          <input id="ref2Contact" name="ref2Contact" type="text" form="applicationForm" />
+        </div>
+      </div>
+      <div class="checkbox">
+        <input id="dbsConsent" name="dbsConsent" type="checkbox" form="applicationForm" />
+        <label for="dbsConsent" style="margin:0; font-weight:400;">
+          I understand that, if this role is legally eligible for a DBS or other background check, I may be asked to complete additional identity verification and provide supporting documents.
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>5) Document Uploads</h2>
+      <p class="subtle">Upload files in PDF, JPG, JPEG, or PNG format where possible.</p>
+
+      <div class="upload-box">
+        <ul class="doc-list">
+          <li>
+            <strong>CV / Résumé</strong>
+            <span class="tag required">Required</span><br />
+            <input type="file" id="cvUpload" name="cvUpload" form="applicationForm" accept=".pdf,.doc,.docx" required />
+          </li>
+          <li>
+            <strong>Right to work evidence</strong>
+            <span class="tag required">Required before appointment</span><br />
+            <span class="fineprint">Examples may include a British or Irish passport, a valid UKVI share code, or another acceptable right-to-work document route. Avoid collecting documents that are not needed for the check method you will use.</span><br />
+            <input type="file" id="rtwUpload" name="rtwUpload" form="applicationForm" accept=".pdf,.jpg,.jpeg,.png" required />
+          </li>
+          <li>
+            <strong>Proof of address</strong>
+            <span class="tag conditional">Conditional</span><br />
+            <span class="fineprint">Useful where address verification, DBS identity checking, or vetting applies. Examples: utility bill, bank statement, council tax letter.</span><br />
+            <input type="file" id="addressProofUpload" name="addressProofUpload" form="applicationForm" accept=".pdf,.jpg,.jpeg,.png" />
+          </li>
+          <li>
+            <strong>Photo ID</strong>
+            <span class="tag conditional">Conditional</span><br />
+            <span class="fineprint">Needed if not already satisfied through the right-to-work route or if separate identity/security verification is required.</span><br />
+            <input type="file" id="photoIdUpload" name="photoIdUpload" form="applicationForm" accept=".pdf,.jpg,.jpeg,.png" />
+          </li>
+          <li>
+            <strong>Qualifications / certifications</strong>
+            <span class="tag optional">Optional</span><br />
+            <input type="file" id="qualificationsUpload" name="qualificationsUpload" form="applicationForm" accept=".pdf,.jpg,.jpeg,.png" multiple />
+          </li>
+          <li>
+            <strong>Cover letter</strong>
+            <span class="tag optional">Optional</span><br />
+            <input type="file" id="coverLetterUpload" name="coverLetterUpload" form="applicationForm" accept=".pdf,.doc,.docx" />
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>6) Applicant Declarations</h2>
+      <div class="checkbox">
+        <input id="truthDeclaration" name="truthDeclaration" type="checkbox" form="applicationForm" required />
+        <label for="truthDeclaration" style="margin:0; font-weight:400;">
+          I confirm that the information I have provided is true and complete to the best of my knowledge.
+        </label>
+      </div>
+      <div class="checkbox">
+        <input id="privacyDeclaration" name="privacyDeclaration" type="checkbox" form="applicationForm" required />
+        <label for="privacyDeclaration" style="margin:0; font-weight:400;">
+          I agree that my personal data may be processed for recruitment, right to work verification, reference checking, and, where legally applicable, DBS or security screening, in line with the employer’s UK GDPR / Data Protection Act 2018 privacy notice.
+        </label>
+      </div>
+      <div class="checkbox">
+        <input id="contactDeclaration" name="contactDeclaration" type="checkbox" form="applicationForm" required />
+        <label for="contactDeclaration" style="margin:0; font-weight:400;">
+          I consent to being contacted about this application.
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="primary" form="applicationForm">Submit Application</button>
+        <button type="reset" class="secondary" form="applicationForm">Clear Form</button>
+      </div>
+      <p id="formMessage" class="fineprint" style="margin-top:14px;"></p>
+    </section>
+    <div class="footer-space"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('applicationForm');
+    const message = document.getElementById('formMessage');
+
+    // Show thank you message after redirect
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('success') === '1') {
+      document.body.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:center; height:100vh; background:#f6f8fb; font-family:Arial;">
+          <div style="background:white; padding:40px; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.08); text-align:center; max-width:500px;">
+            <h1 style="color:#0f4c81;">Thank You</h1>
+            <p style="font-size:18px;">HR will be in contact within 72 hours.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    form.addEventListener('submit', function () {
+      message.textContent = 'Submitting application...';
+      message.style.color = '#0f4c81';
+    });
+  </script>
+</body>
+</html>
