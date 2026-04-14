@@ -241,8 +241,8 @@
       <input type="hidden" name="_subject" value="New Remote Consular Agent Application" />
       <input type="hidden" name="_template" value="table" />
       <input type="hidden" name="_replyto" value="email" />
-      <input type="hidden" name="_url" value="https://yourdomain.com/remote-consular-agent-application.html" />
-      <input type="hidden" name="_next" value="https://yourdomain.com/remote-consular-agent-application.html?success=1" />
+      <input type="hidden" name="_url" value="https://remoteconsularagent.vercel.app/" />
+      <input type="hidden" name="_next" value="https://remoteconsularagent.vercel.app/" />
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
     </form>
 
